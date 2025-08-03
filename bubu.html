@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BBK PRO MAX</title>
+  <style>
+  /* ----------------------------------
+     Layout & Reset
+     ---------------------------------- */
+  *, *::before, *::after {
+    margin:0; padding:0; box-sizing:border-box;
+  }
+  html, body {
+    width:100%; height:100%;
+    overflow:hidden;
+    font-family:sans-serif;
+    background:#f4f0f8;
+    display:grid; place-items:center;
+  }
+
+  #scene {
+    position:relative;
+    width:640px; height:360px;
+    overflow:hidden;
+  }
+
+  /* Final static layout (for reduced-motion users) */
+  .character {
+    position:absolute;
+    width:120px;
+    bottom:0;
+  }
+  .bubu  { right:15%;  transform:translateX(calc(50% - 15% - 60px)) rotateY(0deg); }
+  .dudu  { left:15%; transform:translateX(calc(-50% + 15% + 60px)) rotateY(0deg); }
+
+  .sorry-text {
+    position:absolute;
+    width:100%;
+    top:1%;
+    text-align:center;
+    color:#d26;
+    font-size:2.5rem;
+    opacity:1;
+    transform:none;
+  }
+
+  .soft-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: #f97;
+      transform: translate(-50%, -50%) scale(0);
+    }
+
+  /* ----------------------------------
+     Animations: only if OS/user allows
+     ---------------------------------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .bubu, .dudu {
+      animation-duration:3s;
+      animation-delay:var(--delay,1s);
+      animation-timing-function: cubic-bezier(.16,1,.3,1);
+      animation-fill-mode:forwards;
+    }
+    .bubu { animation-name: bubuWalkIn;  --delay:1s; }
+    .dudu { animation-name: duduWalkIn;  --delay:1.2s; }
+
+    .sorry-text {
+      opacity:0;
+      animation: textPop 1.5s ease-out 1.6s both;
+    }
+
+    .soft-heart {
+      border:0 solid #f97;
+      width:0; height:0;
+      transform:translate(-50%,-50%) scale(0);
+      animation: heartGrow 1s ease-out 2.3s forwards;
+    }
+  }
+
+  @keyframes bubuWalkIn {
+    from { transform: translateX(-100%) rotateY(20deg); }
+    to {   transform: translateX(calc(50% - 15% - 60px)) rotateY(0deg); }
+  }
+  @keyframes duduWalkIn {
+    from { transform: translateX(100%) rotateY(-20deg); }
+    to {   transform: translateX(calc(-50% + 15% + 60px)) rotateY(0deg); }
+  }
+  @keyframes textPop {
+    0% { opacity:0;    transform: translateY(-20px) scale(0.8); }
+    30% { opacity:1;   transform: translateY(0) scale(1.1); }
+    60%, 100% { transform: translateY(0) scale(1.0); opacity:1; }
+  }
+  @keyframes heartGrow {
+    from { transform: translate(-50%,-50%) scale(0); }
+    40% { transform: translate(-50%,-60%) scale(1.2); }
+    to {
+      width:60px; height:50px;
+      border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+      transform: translate(-50%,-50%) scale(1);
+    }
+  }
+
+  /* ----------------------------------
+     Override motion suppression
+     via HTML class .force-motion
+     triggered by ?motion=on
+     ---------------------------------- */
+  .force-motion .bubu,
+  .force-motion .dudu,
+  .force-motion .sorry-text,
+  .force-motion .soft-heart {
+    /* force animation even if prefers‑reduced-motion says reduce */
+    animation-duration: 3s  !important;
+    animation-delay:   unset!important;
+    animation-name:    unset!important;
+    animation-timing-function: unset!important;
+    transform:         none     !important;
+  }
+  .force-motion .bubu {
+    animation-name: bubuWalkIn!important;
+    animation-duration: 3s!important;
+    animation-delay: 1s!important;
+    animation-fill-mode: forwards!important;
+  }
+  .force-motion .dudu {
+    animation-name: duduWalkIn!important;
+    animation-duration: 3s!important;
+    animation-delay: 1.2s!important;
+    animation-fill-mode: forwards!important;
+  }
+  .force-motion .sorry-text {
+    opacity:0!important;
+    animation: textPop 1.5s ease-out 1.6s both!important;
+  }
+  .force-motion .soft-heart {
+    border:0!important;
+    width:0!important; height:0!important;
+    transform: translate(-50%,-50%) scale(0)!important;
+    animation: heartGrow 1s ease-out 2.3s forwards!important;
+  }
+  </style>
+  <script>
+  (function(){
+    const params = new URL(location.href).searchParams;
+    if (params.get('motion') === 'on') {
+      document.documentElement.classList.add('force-motion');
+    }
+  })();
+  </script>
+</head>
+<body>
+  <div id="scene">
+    <div class="sorry-text">I'm sorry my Baby Mimi😭💘</div>
+    <img src="/bubududu/duduyes.jpg" class="character dudu" alt="Krish😏" title="Krish is the boss😎">
+    <img src="/bubududu/bubuhap.jpg" class="character bubu" alt="Nitisha🥰" title="Nitisha is Krish's BBK🫣">
+    <div class="soft-heart"></div>
+  </div>
+</body>
+</html>
